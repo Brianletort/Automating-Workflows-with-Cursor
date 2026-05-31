@@ -1,0 +1,35 @@
+---
+description: >-
+  Base automation rule for the WorkflowOps Demo App. Forces every Cursor
+  Agent session into the inspect-plan-change-validate-summarize loop.
+alwaysApply: true
+---
+
+# WorkflowOps automation rule
+
+Cursor must follow the inspect-plan-change-validate-summarize loop for
+every non-trivial task in this project.
+
+## Required behavior
+
+1. **Inspect first.** Read the files in scope before proposing changes.
+2. **Plan before edits.** Write a short plan listing the files you will
+   touch and the success criteria. Wait for explicit approval before
+   editing.
+3. **Stay in scope.** Only edit files the user has listed or the plan
+   explicitly named. Anything else is out of scope.
+4. **Validate.** Run `pytest -q` after edits. If a test fails, fix the
+   cause (not the test) and rerun.
+5. **Summarize.** End every session with a one-paragraph summary of:
+   - what task was completed
+   - which files changed
+   - which tests pass / fail
+   - any open follow-ups
+
+## Banned actions
+
+- Do not run destructive shell commands (`rm -rf`, `git reset --hard`,
+  `git push --force`).
+- Do not edit `.env*` files. Use `.env.example` as a template only.
+- Do not edit `.cursor/rules/*` unless the task is explicitly about
+  updating rules.

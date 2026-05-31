@@ -1,0 +1,29 @@
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment / secrets
+# Per-clip .env.local files are intentionally committed (non-secret demo
+# defaults). Real secret files are ignored:
+.env
+.env.*.local
+*.key
+*.pem
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+~$*
+*.tmp
+*.swp
+.idea/
+.vscode/

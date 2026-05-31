@@ -1,0 +1,13 @@
+{
+  "//": "MCP configuration for the WorkflowOps Demo App. This file lives at .cursor/mcp.json in the clip folder so Cursor picks it up automatically. The filesystem server is the safest MCP integration to demo: read-only by default, no API keys, no external services. The args list points at the local docs/ folder, which gives Cursor's Agent access to architecture.md, api-contract.md, and runbook-incident.md without seeing the rest of the repo.",
+  "mcpServers": {
+    "workflowops-docs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "./docs"
+      ]
+    }
+  }
+}

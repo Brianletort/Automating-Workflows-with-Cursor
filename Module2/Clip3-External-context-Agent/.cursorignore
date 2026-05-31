@@ -1,0 +1,8 @@
+# Hide course-meta files from Cursor's workspace index so the Agent works
+# from the application source, not from the lesson notes, prompts, or
+# reference answers. This keeps the Agent's context focused on real code.
+README.md
+prompts/
+reference/
+.env.local
+pytest.ini

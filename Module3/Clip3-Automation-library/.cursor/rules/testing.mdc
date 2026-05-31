@@ -1,0 +1,27 @@
+---
+description: >-
+  Testing conventions for the WorkflowOps Demo App. Fires whenever any
+  file under tests/ is opened or being edited.
+globs:
+  - "tests/**"
+alwaysApply: false
+---
+
+# Testing conventions
+
+When working in `tests/`:
+
+- **Reuse fixtures.** Pull `client` (empty store) or `seeded_client`
+  (seed data loaded) from `tests/conftest.py`. Do not build your own
+  `TestClient`.
+- **Cover the failure path.** Every new endpoint test must include at
+  least one assertion for a 4xx response (404, 422, or 409 as
+  appropriate).
+- **One concept per test.** Test names describe the behavior, not the
+  endpoint -- e.g. `test_summary_counts_created_tasks`, not
+  `test_summary_endpoint`.
+- **Banner style.** New test files use the same numbered-step banner
+  comments as the rest of the codebase. The opening banner names the
+  file and the slice of behavior it covers.
+- **Status codes via `fastapi.status`.** Never hard-code integer literals
+  like `200` or `404` in assertions.
