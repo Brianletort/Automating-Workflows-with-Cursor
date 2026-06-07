@@ -1,0 +1,69 @@
+# What roles to look for and how to score them.
+# The scorer combines: title match, comp threshold, seniority, keyword overlap, location.
+
+# Total-comp floor in USD. Roles whose stated/estimated total comp is clearly below
+# this are penalized (not always excluded, since many exec roles hide comp).
+min_total_comp: 600000
+
+# Target titles. Matching is case-insensitive and substring-based, so "Chief Data"
+# matches "Chief Data & Analytics Officer". Order does not imply priority.
+target_titles:
+  - "Chief Data Officer"
+  - "Chief AI Officer"
+  - "Chief Artificial Intelligence Officer"
+  - "Chief Data and AI Officer"
+  - "Chief Data & Analytics Officer"
+  - "Chief Data and Analytics Officer"
+  - "Chief Data and Artificial Intelligence Officer"
+  - "Chief Data & Artificial Intelligence Officer"
+  - "Artificial Intelligence Officer"   # also catches "Chief Data & Artificial Intelligence Officer (CDAIO)"
+  - "Chief Technology Officer"
+  - "Chief Enterprise Architect"
+  - "Chief Architect"
+  - "Chief Information Officer"
+  - "Chief Digital Officer"
+  - "Head of AI"
+  - "Head of Data"
+  - "EVP Technology"
+  - "SVP Data"
+  - "SVP AI"
+
+# Titles that look senior but are below the target altitude — hard-excluded.
+exclude_titles:
+  - "Intern"
+  - "Manager"
+  - "Senior Manager"
+  - "Analyst"
+  - "Engineer"
+  - "Coordinator"
+  - "Assistant"
+  - "Associate"
+
+# Keyword boosts. Overlap with the candidate's skills also scores; these are extra
+# domain signals worth rewarding when present in a description.
+boost_keywords:
+  - "enterprise AI"
+  - "AI strategy"
+  - "AI governance"
+  - "data governance"
+  - "operating model"
+  - "platform engineering"
+  - "MLOps"
+  - "GenAI"
+  - "agentic"
+  - "data center"
+  - "infrastructure"
+  - "transformation"
+  - "board"
+  - "P&L"
+
+# Locations to accept. "Remote" and "United States" are broad accepts.
+# Add/remove cities to tighten geography.
+locations:
+  - "Remote"
+  - "United States"
+  - "USA"
+  - "US"
+
+# Minimum acceptable match score (0–100) for a role to enter the shortlist.
+min_score: 55

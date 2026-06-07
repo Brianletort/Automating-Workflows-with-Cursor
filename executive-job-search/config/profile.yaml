@@ -1,0 +1,123 @@
+# Candidate profile — parsed from BLetort_Resume.docx.
+# Edit freely; the tool reads this to score roles and tailor resumes/cover letters.
+
+name: "Dr. D. Brian Letort, Ph.D."
+headline: "Enterprise AI & Data Executive | AI Transformation Leader | Enterprise Architecture & Platform Strategy"
+
+contact:
+  email: "brian.letort@bellsouth.net"
+  phone: "(228) 990-5792"
+  location: "Gulfport, MS"
+  linkedin: "https://www.linkedin.com/in/brian-letort-ph-d-7360202/"
+  website: "https://brianletort.ai"
+
+# One-paragraph positioning statement used at the top of tailored resumes.
+summary: >
+  Enterprise AI and Data Executive with 25+ years leading large-scale transformation
+  across global infrastructure, defense, and Fortune 500 environments. Currently Global
+  Head of Data, AI & Enterprise Platforms at Digital Realty, responsible for enterprise
+  AI strategy, governance, and platform engineering across 330+ global data centers.
+  Proven at operationalizing enterprise AI through scalable governance, platform
+  engineering, operating models, and adoption programs — turning AI from isolated
+  experimentation into scalable enterprise capability.
+
+# Years of experience and current seniority — used by the scorer.
+years_experience: 25
+current_title: "Global Head of Data, AI & Enterprise Platforms"
+current_company: "Digital Realty"
+
+# Skills/keywords. The scorer rewards overlap between these and a job description.
+skills:
+  - "Enterprise AI Strategy"
+  - "AI Operating Models"
+  - "Enterprise Architecture"
+  - "AI Governance & Risk"
+  - "Data & Analytics Platforms"
+  - "GenAI & Agentic Systems"
+  - "MLOps"
+  - "RAG Architectures"
+  - "LLM Orchestration"
+  - "Multi-Model Routing"
+  - "Context Engineering"
+  - "Knowledge Graphs"
+  - "Semantic Layers"
+  - "AI Infrastructure Strategy"
+  - "GPU & AI Compute Platforms"
+  - "Data Modernization"
+  - "MDM"
+  - "Master Data Management"
+  - "Ontology-driven architecture"
+  - "Organizational Transformation"
+  - "Executive Advisory"
+  - "Budget & Portfolio Leadership"
+  - "Global Team Leadership"
+  - "Azure AI"
+  - "OpenAI"
+  - "Semantic Kernel"
+  - "LangChain"
+  - "LangGraph"
+  - "Python"
+
+# Each experience block carries tags. The tailoring engine selects and orders the
+# bullets whose tags best match a given job's emphasis.
+experience:
+  - title: "Global Head of Data, AI & Enterprise Platforms"
+    company: "Digital Realty"
+    dates: "2022–Present"
+    context: "Global leader in colocation, interconnection, and AI infrastructure (330+ data centers)."
+    bullets:
+      - text: "Led enterprise-wide AI platform strategy and operationalization (Praxo / Digital Nexus) across global business functions, enabling governed experimentation and production deployment."
+        tags: [ai, platform, strategy, genai]
+      - text: "Established enterprise AI intake, governance, and prioritization framework; created the AI Executive Council and standardized tooling across Copilot, ChatGPT Enterprise, and internal platforms."
+        tags: [ai, governance, operating-model]
+      - text: "Designed the AI Private Exchange architecture (patent) for secure AI/data exchange across enterprise and partner ecosystems."
+        tags: [ai, infrastructure, architecture, patent]
+      - text: "Developed MemoryOS / context-compilation framework, establishing context as a governed, compilable enterprise asset."
+        tags: [ai, architecture, innovation]
+      - text: "Defined MDM, ontology-driven architecture, and data-quality roadmap; implemented governance across fragmented enterprise systems."
+        tags: [data, governance, architecture]
+      - text: "Reduced AI prototype cycle time 50–70%, enabling rapid experimentation and scaling of enterprise AI use cases."
+        tags: [ai, impact, platform]
+      - text: "Partnered directly with executive leadership to align AI strategy with operational, financial, and business priorities across a 330+ data center footprint."
+        tags: [executive, strategy, advisory]
+
+  - title: "Director, Chief Enterprise Architect"
+    company: "Northrop Grumman"
+    dates: "2001–2022"
+    context: "Progressive executive leadership across enterprise architecture, AI, and modernization."
+    bullets:
+      - text: "Directed enterprise modernization strategy across a $1.5B IT portfolio supporting global defense and operational systems."
+        tags: [architecture, portfolio, executive, budget]
+      - text: "Led enterprise architecture governance, platform modernization, and data strategy across the organization."
+        tags: [architecture, governance, data]
+      - text: "Advised executive leadership on technology investment strategy, modernization roadmaps, and operating-model alignment."
+        tags: [executive, advisory, strategy]
+
+  - title: "Director, Chief Data Scientist"
+    company: "Northrop Grumman"
+    dates: "2001–2022"
+    context: "Enterprise AI/ML leadership."
+    bullets:
+      - text: "Led enterprise MLOps transformation and AI/ML adoption strategy, governance, and operationalization across business and technology organizations."
+        tags: [ai, data, mlops, governance]
+      - text: "Trained 800+ employees in AI/ML and delivered $4.5M+ annual savings through automation."
+        tags: [ai, impact, enablement]
+
+  - title: "Chief Application Architect / Enterprise Integration Leader"
+    company: "Northrop Grumman"
+    dates: "2001–2022"
+    context: "Application modernization and integration at scale."
+    bullets:
+      - text: "Modernized 3,000 applications and 8,000 databases; delivered 800+ enterprise integrations."
+        tags: [architecture, modernization, data]
+
+education:
+  - "Ph.D., Information Technology — Capella University"
+  - "M.S., Information Technology — Capella University"
+  - "B.S., Computer Science — Mississippi College"
+
+extras:
+  - "Adjunct Professor — AI & Data Science, Colorado Technical University (2012–Present); teaches doctoral-level AI, data science, and systems engineering."
+  - "Author, The Machine Learning Toolbox."
+  - "Patents: AI Private Exchange (2024); Modular Server Fabric & Database Automation."
+  - "Speaker/advisor on enterprise AI transformation, AI operating models, and AI platform strategy; research published at brianletort.ai."

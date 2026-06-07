@@ -1,0 +1,12 @@
+# Generated application drafts and tracker (contain personalized output).
+output/
+
+# Local secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/

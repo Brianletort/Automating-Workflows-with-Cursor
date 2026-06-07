@@ -1,0 +1,50 @@
+# Executive search firms where most $600k+ C-suite roles actually flow.
+# The exec_search source surfaces these so you can register with recruiters directly —
+# the highest-yield channel for confidential CDO/CAIO/CTO searches.
+# Verified against 2026 market research (SHREK firms + AI/data boutiques).
+
+firms:
+  - name: "Spencer Stuart"
+    focus: "SHREK retained search; technology & AI leadership practice"
+    url: "https://www.spencerstuart.com/"
+    careers_search: "https://www.spencerstuart.com/job-opportunities"
+
+  - name: "Heidrick & Struggles"
+    focus: "SHREK retained search; AI & digital leadership"
+    url: "https://www.heidrick.com/"
+    careers_search: "https://www.heidrick.com/en/find-a-job"
+
+  - name: "Russell Reynolds Associates"
+    focus: "SHREK retained search; AI leadership & governance"
+    url: "https://www.russellreynolds.com/"
+    careers_search: "https://www.russellreynolds.com/en/working-with-us/open-roles"
+
+  - name: "Egon Zehnder"
+    focus: "SHREK retained search; technology officers"
+    url: "https://www.egonzehnder.com/"
+    careers_search: "https://www.egonzehnder.com/career-opportunities"
+
+  - name: "Korn Ferry"
+    focus: "SHREK; digital & technology officer recruiting, interim leadership"
+    url: "https://www.kornferry.com/"
+    careers_search: "https://www.kornferry.com/job-search"
+
+  - name: "The Good Search"
+    focus: "Boutique; C-level tech leaders (CAIO, CTO, CIO, CISO, CDO) for VC-backed, nonprofit, Fortune 500"
+    url: "https://tgsus.com/"
+    careers_search: "https://tgsus.com/technology-executive-search/chief-ai-officer-headhunters/"
+
+  - name: "Harnham"
+    focus: "Data & AI exclusive; CDO, VP Analytics, Head of Data"
+    url: "https://www.harnham.com/"
+    careers_search: "https://www.harnham.com/jobs"
+
+  - name: "Cowen Partners"
+    focus: "Boutique; dedicated AI & data leadership practice, fast searches"
+    url: "https://cowenpartners.com/"
+    careers_search: "https://cowenpartners.com/open-positions/"
+
+  - name: "Christian & Timbers"
+    focus: "AI executive search specialist"
+    url: "https://www.christianandtimbers.com/"
+    careers_search: "https://www.christianandtimbers.com/"
