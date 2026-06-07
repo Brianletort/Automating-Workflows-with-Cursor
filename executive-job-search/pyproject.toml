@@ -15,6 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 submit = ["playwright>=1.40"]   # then run: playwright install chromium
+llm = ["anthropic>=0.40"]       # optional LLM-polished cover letters
 
 [project.scripts]
 execjobs = "execjobs.cli:main"

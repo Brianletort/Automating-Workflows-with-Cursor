@@ -27,6 +27,7 @@ def run(
     profile_path: str | None = None,
     criteria_path: str | None = None,
     prepare: bool = True,
+    use_llm: bool = False,
 ) -> list[MatchResult]:
     profile = load_profile(profile_path)
     criteria = load_criteria(criteria_path)
@@ -41,7 +42,7 @@ def run(
 
     if prepare:
         for m in matches:
-            pkg = build_package(m, profile)
+            pkg = build_package(m, profile, use_llm=use_llm)
             dest = write_package(pkg)
             print(f"  prepared [{m.score:>3}] {m.posting.title} @ {m.posting.company}")
             print(f"           -> {dest}")
@@ -59,6 +60,7 @@ def apply(
     submitter: Submitter | None = None,
     profile_path: str | None = None,
     criteria_path: str | None = None,
+    use_llm: bool = False,
 ) -> list[SubmissionResult]:
     """The end-to-end 'apply for me' workflow: prepare packages, then submit.
 
@@ -76,7 +78,7 @@ def apply(
     # Prepare packages for everything so resumes/cover letters are fresh on disk.
     prepared: dict[str, MatchResult] = {}
     for m in matches:
-        write_package(build_package(m, profile))
+        write_package(build_package(m, profile, use_llm=use_llm))
         prepared[m.posting.slug()] = m
     tracker.upsert(matches)
 

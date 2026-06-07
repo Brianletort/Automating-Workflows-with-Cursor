@@ -66,3 +66,41 @@ jobs:
     comp_max: 600000
     posted: "2026"
     notes: "Direct fit for AI infrastructure + data center background."
+
+  - title: "Chief Data and Artificial Intelligence Officer"
+    company: "Visa"
+    location: "United States"
+    url: "https://www.indeed.com/q-chief-ai-data-officer-jobs.html"
+    description: >
+      Enterprise Chief Data and AI Officer owning global data strategy, AI strategy,
+      governance, analytics platforms, and AI-driven product and operational
+      transformation across a Fortune 500 payments network.
+    comp_min: 700000
+    comp_max: 1200000
+    posted: "2026"
+    notes: "Fortune 500 CDAIO; strong fit + clears comp floor. Verify live posting."
+
+  - title: "Chief Data Officer"
+    company: "Berkshire Hathaway Specialty Insurance"
+    location: "Boston, MA / United States"
+    url: "https://www.indeed.com/q-chief-data-officer-jobs.html"
+    description: >
+      Build and lead the Data Office; transform the data landscape to support
+      modernization and enable advanced analytics and Artificial Intelligence (AI).
+      Owns data governance, platform strategy, and enterprise data transformation.
+    comp_min: 500000
+    comp_max: 800000
+    posted: "2026"
+    notes: "Insurance CDO building a Data Office from the ground up."
+
+  - title: "Chief AI Officer"
+    company: "data.org (mission-driven)"
+    location: "Remote / United States"
+    url: "https://data.org/jobs/chief-ai-officer/"
+    description: >
+      Lead enterprise AI strategy, governance, and responsible-AI adoption for a
+      mission-driven data-for-social-impact organization.
+    comp_min: 300000
+    comp_max: 450000
+    posted: "2026"
+    notes: "Nonprofit CAIO; likely below $600k floor — included for mission-fit awareness."

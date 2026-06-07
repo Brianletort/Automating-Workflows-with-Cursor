@@ -66,13 +66,20 @@ def build_autofill_fields(profile: dict, job) -> dict[str, str]:
     }
 
 
-def build_package(match: MatchResult, profile: dict) -> ApplicationPackage:
+def build_package(match: MatchResult, profile: dict, use_llm: bool = False) -> ApplicationPackage:
     job = match.posting
+    cover_letter = render_cover_letter(profile, job)
+    if use_llm:
+        try:
+            from . import llm
+            cover_letter = llm.polish_cover_letter(profile, job, cover_letter)
+        except Exception as exc:  # noqa: BLE001 — never let polish failure block prep
+            print(f"    (llm) polish skipped for {job.company}: {exc}")
     return ApplicationPackage(
         match=match,
         resume_markdown=render_resume(profile, job),
         resume_html=render_resume_html(profile, job),
-        cover_letter=render_cover_letter(profile, job),
+        cover_letter=cover_letter,
         autofill_fields=build_autofill_fields(profile, job),
         apply_url=job.url,
     )

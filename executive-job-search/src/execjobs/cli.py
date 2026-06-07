@@ -35,7 +35,7 @@ def _print_matches(matches) -> None:
 
 
 def cmd_run(args) -> int:
-    run_pipeline(sources=args.sources, prepare=not args.no_prepare)
+    run_pipeline(sources=args.sources, prepare=not args.no_prepare, use_llm=args.llm)
     return 0
 
 
@@ -67,6 +67,7 @@ def cmd_apply(args) -> int:
         slugs=args.role,
         min_score=args.min_score,
         live=args.live,
+        use_llm=args.llm,
     )
     submitted = sum(1 for r in results if r.status == "submitted")
     print(f"\nDone. {submitted}/{len(results)} submitted; "
@@ -113,6 +114,7 @@ def build_parser() -> argparse.ArgumentParser:
     pr = sub.add_parser("run", help="gather, score, prepare drafts, update tracker")
     pr.add_argument("--sources", nargs="+", default=DEFAULT_SOURCES, help=src_help)
     pr.add_argument("--no-prepare", action="store_true", help="score only; skip writing drafts")
+    pr.add_argument("--llm", action="store_true", help="LLM-polish cover letters via the Claude API")
     pr.set_defaults(func=cmd_run)
 
     ps = sub.add_parser("search", help="gather + score, print a table only")
@@ -126,6 +128,7 @@ def build_parser() -> argparse.ArgumentParser:
     pa.add_argument("--min-score", type=int, help="submit every submittable role at/above this score")
     pa.add_argument("--live", action="store_true", help="actually click submit (default: review mode)")
     pa.add_argument("--yes", action="store_true", help="skip the live-submit confirmation prompt")
+    pa.add_argument("--llm", action="store_true", help="LLM-polish cover letters via the Claude API")
     pa.set_defaults(func=cmd_apply)
 
     psb = sub.add_parser("submit", help="submit a single already-prepared role by slug")
