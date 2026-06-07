@@ -13,10 +13,12 @@ import argparse
 import sys
 
 from . import tracker
-from .config import load_criteria, load_profile
+from .config import OUTPUT_DIR, load_criteria, load_profile
+from .pipeline import apply as apply_pipeline
 from .pipeline import run as run_pipeline
 from .scoring import shortlist
 from .sources import ALL_SOURCES, gather
+from .submit import PlaywrightSubmitter
 
 DEFAULT_SOURCES = ["seed", "aggregator", "exec_search", "company_pages"]
 
@@ -53,6 +55,40 @@ def cmd_search(args) -> int:
     return 0
 
 
+def cmd_apply(args) -> int:
+    if args.live and not args.yes:
+        print("LIVE submit will click 'submit' on real applications under your name.")
+        confirm = input("Type 'submit' to proceed: ").strip().lower()
+        if confirm != "submit":
+            print("Aborted. (Run without --live for review mode.)")
+            return 1
+    results = apply_pipeline(
+        sources=args.sources,
+        slugs=args.role,
+        min_score=args.min_score,
+        live=args.live,
+    )
+    submitted = sum(1 for r in results if r.status == "submitted")
+    print(f"\nDone. {submitted}/{len(results)} submitted; "
+          f"drafts + screenshots in {OUTPUT_DIR / 'applications'}.")
+    return 0
+
+
+def cmd_submit(args) -> int:
+    pkg_dir = OUTPUT_DIR / "applications" / args.role
+    if not pkg_dir.exists():
+        print(f"No prepared package at {pkg_dir}. Run `execjobs run` first.", file=sys.stderr)
+        return 1
+    if args.live and not args.yes:
+        confirm = input("Type 'submit' to submit this application live: ").strip().lower()
+        if confirm != "submit":
+            print("Aborted.")
+            return 1
+    res = PlaywrightSubmitter().submit(pkg_dir, live=args.live)
+    print(f"[{res.status}] {res.message}")
+    return 0 if res.status in ("submitted", "filled") else 1
+
+
 def cmd_track(args) -> int:
     db = tracker.load()
     print(tracker.render_markdown(db))
@@ -83,6 +119,20 @@ def build_parser() -> argparse.ArgumentParser:
     ps.add_argument("--sources", nargs="+", default=DEFAULT_SOURCES, help=src_help)
     ps.add_argument("-v", "--verbose", action="store_true", help="show reasons/flags")
     ps.set_defaults(func=cmd_search)
+
+    pa = sub.add_parser("apply", help="prepare packages then submit (the 'apply for me' workflow)")
+    pa.add_argument("--sources", nargs="+", default=DEFAULT_SOURCES, help=src_help)
+    pa.add_argument("--role", nargs="+", help="submit only these role slug(s)")
+    pa.add_argument("--min-score", type=int, help="submit every submittable role at/above this score")
+    pa.add_argument("--live", action="store_true", help="actually click submit (default: review mode)")
+    pa.add_argument("--yes", action="store_true", help="skip the live-submit confirmation prompt")
+    pa.set_defaults(func=cmd_apply)
+
+    psb = sub.add_parser("submit", help="submit a single already-prepared role by slug")
+    psb.add_argument("--role", required=True, help="role slug under output/applications/")
+    psb.add_argument("--live", action="store_true", help="actually click submit")
+    psb.add_argument("--yes", action="store_true", help="skip confirmation prompt")
+    psb.set_defaults(func=cmd_submit)
 
     pt = sub.add_parser("track", help="print the application tracker")
     pt.set_defaults(func=cmd_track)

@@ -50,6 +50,9 @@ execjobs run                              # gather → score → prepare → tra
 execjobs run --sources seed exec_search   # choose sources
 execjobs run --no-prepare                 # score only, write no drafts
 execjobs search -v                        # print scored table + reasons/flags
+execjobs apply --min-score 80             # prepare + auto-fill + submit (review mode)
+execjobs apply --role <slug> --live       # actually submit one role
+execjobs submit --role <slug>             # submit a single already-prepared role
 execjobs track                            # print the tracker
 execjobs status --company "Baystate Health" \
                 --title "Chief Data & Artificial Intelligence Officer (CDAIO)" \
@@ -57,6 +60,49 @@ execjobs status --company "Baystate Health" \
 ```
 
 Sources: `seed`, `aggregator`, `exec_search`, `company_pages`.
+
+---
+
+## The submission workflow (`apply` / `submit`)
+
+The `apply` command runs the whole thing end to end: build the tailored package, then
+drive a real browser (Playwright) to open the application page, fill every field it
+can match from `autofill.json`, attach the resume, and submit.
+
+```bash
+pip install -e ".[submit]"
+playwright install chromium      # one-time browser download
+
+# REVIEW MODE (default): fills the form + screenshots, stops before the final click.
+execjobs apply --min-score 80
+
+# LIVE: actually clicks submit. Prompts for confirmation (skip with --yes).
+execjobs apply --min-score 80 --live
+execjobs apply --role baystate-health-chief-data-artificial-intelligence-officer-cdaio --live
+```
+
+**Two modes, on purpose:**
+
+| Mode | What it does |
+| --- | --- |
+| Review (default) | Fills the form, uploads the resume, saves `submission_preview.png`, then stops. You look and click submit yourself. |
+| `--live` | Everything above **plus** clicks submit and saves `submission_confirmation.png`. |
+
+Every attempt is logged to `output/applications/<role>/submission_log.json`, and live
+submissions auto-advance the role to `applied` in the tracker.
+
+**Only real postings are auto-submitted.** Recruiter and company-page entries are
+*leads* (register / monitor manually), so `apply` skips them.
+
+### Logins, sessions, and Terms of Service
+
+- The submitter does **not** script logins or solve CAPTCHAs, and it deliberately
+  avoids LinkedIn "Easy Apply" — automating LinkedIn violates its ToS and risks an
+  account ban. Point `apply` at the employer's own ATS page (Greenhouse, Lever,
+  Workday, iCIMS…).
+- To reuse a logged-in browser session, set `PLAYWRIGHT_USER_DATA_DIR` to a Chrome
+  profile directory; the submitter launches a persistent context from it.
+- Run headed (default) to watch and intervene; set `EXECJOBS_HEADLESS=1` for batch.
 
 ---
 
@@ -87,13 +133,13 @@ the aggregator simply prints a note and is skipped.
 
 ---
 
-## Why not fully automate the submit?
+## A note on automated submission
 
-Auto-submitting applications requires storing your login credentials, violates the
-Terms of Service of LinkedIn and most job boards (which forbid bots), and fires
-irreversible applications under your name with no human review. The tool deliberately
-stops at a pre-filled, ready-to-submit draft. The `autofill.json` + `APPLY.md` make
-the manual step a copy-paste-and-confirm, not a retype.
+The tool *can* submit for you (`apply --live`), but the **default is a review gate**:
+it fills and screenshots, then stops before the final click. Each of these is a
+C-suite application sent under your name — auto-clicking on a mis-mapped field or a
+half-loaded page is not reversible, so the one-keystroke review is worth keeping until
+you trust the mapping for a given site. Flip to `--live` whenever you're ready.
 
 ---
 
@@ -116,7 +162,7 @@ status-preserving upsert.
 executive-job-search/
 ├── config/         profile.yaml, search_criteria.yaml
 ├── data/           seed_jobs.yaml, exec_search_firms.yaml, target_companies.yaml
-├── src/execjobs/   models, config, scoring, tailoring, autofill, tracker, sources/, cli
+├── src/execjobs/   models, config, scoring, tailoring, autofill, submit, tracker, sources/, cli
 ├── tests/          pytest suite
 └── output/         generated drafts + tracker (git-ignored)
 ```

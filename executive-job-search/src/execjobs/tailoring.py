@@ -111,6 +111,62 @@ def render_resume(profile: dict, job: JobPosting) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def render_resume_html(profile: dict, job: JobPosting) -> str:
+    """Convert the tailored Markdown resume to a clean, printable HTML document.
+
+    ATS forms want PDF/DOCX; this HTML opens in any browser and prints to PDF, giving
+    you an uploadable artifact without extra dependencies.
+    """
+    md = render_resume(profile, job)
+    body: list[str] = []
+    in_list = False
+
+    def close_list():
+        nonlocal in_list
+        if in_list:
+            body.append("</ul>")
+            in_list = False
+
+    for raw in md.splitlines():
+        line = raw.rstrip()
+        if not line:
+            close_list()
+            continue
+        if line.startswith("### "):
+            close_list(); body.append(f"<h3>{_esc(line[4:])}</h3>")
+        elif line.startswith("## "):
+            close_list(); body.append(f"<h2>{_esc(line[3:])}</h2>")
+        elif line.startswith("# "):
+            close_list(); body.append(f"<h1>{_esc(line[2:])}</h1>")
+        elif line.startswith("> "):
+            close_list(); body.append(f"<blockquote>{_esc(line[2:])}</blockquote>")
+        elif line.startswith("- "):
+            if not in_list:
+                body.append("<ul>"); in_list = True
+            body.append(f"<li>{_esc(line[2:])}</li>")
+        elif line.startswith("*") and line.endswith("*"):
+            close_list(); body.append(f"<p class='subtitle'>{_esc(line.strip('*'))}</p>")
+        else:
+            close_list(); body.append(f"<p>{_esc(line)}</p>")
+    close_list()
+
+    name = _esc(profile.get("name", "Resume"))
+    return (
+        "<!doctype html><html><head><meta charset='utf-8'>"
+        f"<title>{name}</title><style>"
+        "body{font-family:Georgia,serif;max-width:780px;margin:40px auto;line-height:1.45;color:#1a1a1a}"
+        "h1{margin-bottom:0;font-size:26px}h2{border-bottom:2px solid #333;padding-bottom:4px;margin-top:26px}"
+        "h3{margin-bottom:0}.subtitle{color:#555;margin-top:2px}"
+        "blockquote{background:#f4f6f8;border-left:4px solid #0a66c2;margin:14px 0;padding:8px 14px;font-style:italic}"
+        "ul{margin-top:6px}li{margin-bottom:4px}"
+        "</style></head><body>" + "\n".join(body) + "</body></html>\n"
+    )
+
+
+def _esc(text: str) -> str:
+    return (text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
 def render_cover_letter(profile: dict, job: JobPosting) -> str:
     """Render a tailored cover letter as plain text."""
     name = profile.get("name", "")

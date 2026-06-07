@@ -19,7 +19,7 @@ from pathlib import Path
 
 from .config import OUTPUT_DIR
 from .models import ApplicationPackage, MatchResult
-from .tailoring import render_cover_letter, render_resume
+from .tailoring import render_cover_letter, render_resume, render_resume_html
 
 
 _HONORIFICS = {"dr", "dr.", "mr", "mr.", "mrs", "mrs.", "ms", "ms.", "prof", "prof."}
@@ -71,6 +71,7 @@ def build_package(match: MatchResult, profile: dict) -> ApplicationPackage:
     return ApplicationPackage(
         match=match,
         resume_markdown=render_resume(profile, job),
+        resume_html=render_resume_html(profile, job),
         cover_letter=render_cover_letter(profile, job),
         autofill_fields=build_autofill_fields(profile, job),
         apply_url=job.url,
@@ -97,11 +98,16 @@ def _apply_checklist(pkg: ApplicationPackage) -> str:
 {fields}
 
 ## 4. Attach
-- `resume.md` — tailored resume (export to PDF/DOCX before uploading)
+- `resume.html` — tailored resume (open in a browser, print to PDF to upload)
+- `resume.md` — same resume in Markdown
 - `cover_letter.txt` — tailored cover letter
 
 ## 5. Submit
-You submit. This tool stops here on purpose — review everything, then click Apply.
+Either submit manually, or let the tool do it:
+- Review (fills the form, screenshots, stops before submit):
+  `execjobs submit --role {job.slug()}`
+- Live (actually clicks submit):
+  `execjobs submit --role {job.slug()} --live`
 """
 
 
@@ -109,6 +115,7 @@ def write_package(pkg: ApplicationPackage, out_dir: Path | None = None) -> Path:
     base = (out_dir or OUTPUT_DIR) / "applications" / pkg.match.posting.slug()
     base.mkdir(parents=True, exist_ok=True)
     (base / "resume.md").write_text(pkg.resume_markdown, encoding="utf-8")
+    (base / "resume.html").write_text(pkg.resume_html, encoding="utf-8")
     (base / "cover_letter.txt").write_text(pkg.cover_letter, encoding="utf-8")
     (base / "autofill.json").write_text(
         json.dumps(pkg.autofill_fields, indent=2), encoding="utf-8"

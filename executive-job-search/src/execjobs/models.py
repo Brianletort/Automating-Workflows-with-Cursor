@@ -68,6 +68,7 @@ class ApplicationPackage:
 
     match: MatchResult
     resume_markdown: str
+    resume_html: str
     cover_letter: str
     autofill_fields: dict[str, str]
     apply_url: str
