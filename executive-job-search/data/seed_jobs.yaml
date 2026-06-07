@@ -1,0 +1,106 @@
+# Seed postings captured from live web research on 2026-06-07.
+# These let the tool produce a real shortlist with zero API keys. Edit/append freely,
+# or delete entries once they're stale. Comp values are best-effort USD total-comp
+# estimates; verify against the actual posting before relying on them.
+
+jobs:
+  - title: "Chief Data & Artificial Intelligence Officer (CDAIO)"
+    company: "Baystate Health"
+    location: "Springfield, MA (hybrid)"
+    url: "https://www.indeed.com/q-chief-ai-data-officer-jobs.html"
+    description: >
+      Seeking a visionary Chief Data & Artificial Intelligence Officer to lead
+      enterprise data, analytics, and AI strategy for a mission-driven healthcare
+      system. Owns data governance, analytics platforms, and enterprise AI adoption.
+    comp_min: 500000
+    comp_max: 750000
+    posted: "2026-06"
+    notes: "Healthcare CDAIO; strong fit for data governance + enterprise AI strategy."
+
+  - title: "Chief Data Officer"
+    company: "Korn Ferry (retained search, confidential client)"
+    location: "United States"
+    url: "https://interimjobs.kornferry.com/jobs/chief-data-officer-1685593?keywords=&location=&country=USA"
+    description: >
+      Korn Ferry-managed Chief Data Officer search (req #1685593). Enterprise data
+      strategy, governance, and analytics leadership for a confidential client.
+    comp_min: 600000
+    comp_max: 900000
+    posted: "2026"
+    notes: "Apply via Korn Ferry; confirm comp and interim-vs-permanent status."
+
+  - title: "Chief Data Officer"
+    company: "State of Nebraska"
+    location: "Lincoln, NE"
+    url: "https://son.wd108.myworkdayjobs.com/en-US/NebraskaStateCareers/job/Chief-Data-Officer_JR2026-00022708-1"
+    description: >
+      State government Chief Data Officer leading data strategy, governance, and
+      analytics modernization across agencies.
+    comp_min: 180000
+    comp_max: 260000
+    posted: "2026"
+    notes: "Public-sector CDO; comp likely below $600k floor — included for awareness."
+
+  - title: "Chief AI Officer"
+    company: "Confidential (via Search Services)"
+    location: "Remote / United States"
+    url: "https://www.searchsvc.com/2026/05/29/what-is-a-chief-ai-officer/"
+    description: >
+      Confidential Chief AI Officer searches for tech companies and enterprises.
+      Owns enterprise AI strategy, governance (incl. EU AI Act readiness), and
+      commercial alignment. Many roles never hit public boards.
+    comp_min: 400000
+    comp_max: 1000000
+    posted: "2026"
+    notes: "Boutique-driven confidential CAIO pipeline; register profile."
+
+  - title: "Head of AI Infrastructure"
+    company: "Crusoe"
+    location: "Remote / United States"
+    url: "https://www.crusoe.ai/about/careers"
+    description: >
+      Strategic architect and operational custodian of physical and virtual systems
+      for large-scale AI: data center operations, high-performance computing, GPU/AI
+      compute platforms, and software orchestration.
+    comp_min: 350000
+    comp_max: 600000
+    posted: "2026"
+    notes: "Direct fit for AI infrastructure + data center background."
+
+  - title: "Chief Data and Artificial Intelligence Officer"
+    company: "Visa"
+    location: "United States"
+    url: "https://www.indeed.com/q-chief-ai-data-officer-jobs.html"
+    description: >
+      Enterprise Chief Data and AI Officer owning global data strategy, AI strategy,
+      governance, analytics platforms, and AI-driven product and operational
+      transformation across a Fortune 500 payments network.
+    comp_min: 700000
+    comp_max: 1200000
+    posted: "2026"
+    notes: "Fortune 500 CDAIO; strong fit + clears comp floor. Verify live posting."
+
+  - title: "Chief Data Officer"
+    company: "Berkshire Hathaway Specialty Insurance"
+    location: "Boston, MA / United States"
+    url: "https://www.indeed.com/q-chief-data-officer-jobs.html"
+    description: >
+      Build and lead the Data Office; transform the data landscape to support
+      modernization and enable advanced analytics and Artificial Intelligence (AI).
+      Owns data governance, platform strategy, and enterprise data transformation.
+    comp_min: 500000
+    comp_max: 800000
+    posted: "2026"
+    notes: "Insurance CDO building a Data Office from the ground up."
+
+  - title: "Chief AI Officer"
+    company: "data.org (mission-driven)"
+    location: "Remote / United States"
+    url: "https://data.org/jobs/chief-ai-officer/"
+    description: >
+      Lead enterprise AI strategy, governance, and responsible-AI adoption for a
+      mission-driven data-for-social-impact organization.
+    comp_min: 300000
+    comp_max: 450000
+    posted: "2026"
+    notes: "Nonprofit CAIO; likely below $600k floor — included for mission-fit awareness."

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "execjobs"
+version = "0.1.0"
+description = "Executive job-search toolkit: find, score, tailor, and prepare applications for senior leadership roles."
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+submit = ["playwright>=1.40"]   # then run: playwright install chromium
+llm = ["anthropic>=0.40"]       # optional LLM-polished cover letters
+
+[project.scripts]
+execjobs = "execjobs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
